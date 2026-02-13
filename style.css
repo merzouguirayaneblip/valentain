@@ -1,0 +1,232 @@
+:root {
+    --primary-color: #ff4d6d;
+    --secondary-color: #ff758f;
+    --bg-color-1: #fff0f3;
+    --bg-color-2: #ffccd5;
+    --text-color: #590d22;
+    --shadow-color: rgba(255, 77, 109, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: linear-gradient(135deg, var(--bg-color-1) 0%, var(--bg-color-2) 100%);
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: fixed;
+    /* Prevents bounce scrolling on mobile */
+    top: 0;
+    left: 0;
+}
+
+/* Floating Hearts Background */
+.background-hearts {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    color: var(--primary-color);
+    opacity: 0.6;
+    animation: float 6s infinite linear;
+    font-size: 1.5rem;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.6;
+    }
+
+    90% {
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Main Container */
+.container {
+    padding: 2rem;
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    width: 100%;
+    max-width: 500px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 2rem;
+    padding: 3rem 2rem;
+    box-shadow: 0 10px 30px var(--shadow-color);
+    transition: transform 0.3s ease;
+}
+
+.image-container {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 1.5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 1rem;
+}
+
+h1 {
+    font-family: 'Pacifico', cursive;
+    color: var(--text-color);
+    margin-bottom: 2rem;
+    font-size: 2.2rem;
+    line-height: 1.2;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    min-height: 100px;
+    position: relative;
+}
+
+button {
+    padding: 0.8rem 2.5rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    font-family: inherit;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    max-width: 90vw;
+    word-wrap: break-word;
+}
+
+#yes-btn {
+    background: var(--primary-color);
+    color: white;
+}
+
+#yes-btn:hover {
+    transform: scale(1.05);
+    background: var(--secondary-color);
+}
+
+#no-btn {
+    background: #adb5bd;
+    color: white;
+    transition: all 0.2s ease;
+    z-index: 1000;
+    animation: wobble 2s infinite ease-in-out;
+}
+
+@keyframes wobble {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(3deg);
+    }
+
+    75% {
+        transform: rotate(-3deg);
+    }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+    .container {
+        padding: 1rem;
+    }
+
+    .card {
+        padding: 2rem 1.5rem;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .image-container {
+        width: 150px;
+        height: 150px;
+    }
+
+    button {
+        padding: 0.6rem 2rem;
+        font-size: 1rem;
+    }
+
+    .celebration-text {
+        font-size: 2rem;
+    }
+}
+
+/* Celebration Screen */
+.hidden {
+    display: none;
+}
+
+.celebration {
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.celebration-text {
+    font-size: 2.5rem;
+    margin-top: 1rem;
+}
+
+.celebration p {
+    color: var(--text-color);
+    font-size: 1.2rem;
+    margin-top: 0.5rem;
+}
